@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2f6bff">
-<meta name="app-version" content="20261123a">
+<meta name="app-version" content="20261216a">
 <meta name="apple-mobile-web-app-title" content="TimeOut">
 <title>TimeOutTastic</title>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -579,10 +579,10 @@
   .quizfb.ok{color:#5dff4a}
   .quizfb.no{color:#ffd2ea}
   #quizSpin[hidden],#quizPlay[hidden],#quizEnd[hidden],#quizFb[hidden],#quizGo[hidden],#speedIntro[hidden],#speedEnd[hidden],#speedGate[hidden],#vcoin[hidden],#vaward[hidden]{display:none}
-  #quizGo,#quizSpin,#speedGo,#speedStart,#speedDone,#speedSpin,#speedSpinCard,#miniAgain,#miniSpinCard,#markPaid{color:#1a1200}
-  #resetSpeed,#resetMini{color:#fff}
-  #resetSpeed::before,#resetMini::before{background:linear-gradient(180deg,#ff8aa8,#e4235a 55%,#9d123c);box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
-  #quizGo::before,#quizSpin::before,#speedGo::before,#speedStart::before,#speedDone::before,#speedSpin::before,#speedSpinCard::before,#miniAgain::before,#miniSpinCard::before,#markPaid::before{background:linear-gradient(180deg,#fff6a0,#ffe14a 46%,#f5b400);box-shadow:inset 0 2px 0 rgba(255,255,255,.7)}
+  #quizGo,#quizSpin,#speedGo,#speedStart,#speedDone,#speedSpin,#speedSpinCard,#miniAgain,#miniSpinCard,#wordSpin,#markPaid{color:#1a1200}
+  #resetSpeed,#resetMini,#resetStorm{color:#fff}
+  #resetSpeed::before,#resetMini::before,#resetStorm::before{background:linear-gradient(180deg,#ff8aa8,#e4235a 55%,#9d123c);box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+  #quizGo::before,#quizSpin::before,#speedGo::before,#speedStart::before,#speedDone::before,#speedSpin::before,#speedSpinCard::before,#miniAgain::before,#miniSpinCard::before,#wordSpin::before,#markPaid::before{background:linear-gradient(180deg,#fff6a0,#ffe14a 46%,#f5b400);box-shadow:inset 0 2px 0 rgba(255,255,255,.7)}
   .pad{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}
   .pad button{
     min-width:0;min-height:58px;padding:0;border-radius:14px;
@@ -627,12 +627,73 @@
   #miniBtn b{display:block;position:relative;z-index:1;font-size:1.2rem;line-height:1.05;white-space:normal}
   #miniBtn small{display:block;position:relative;z-index:1;margin-top:3px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:.88rem;font-weight:800;letter-spacing:0;text-transform:none;color:#062038;white-space:normal}
   #miniBtn #miniXp{display:flex;position:relative;z-index:1;width:max-content;max-width:100%;margin:4px auto 0}
-  #speedSpinCard,#miniSpinCard{margin-top:-4px}
+  #stormBtn{color:#041018;margin:0 0 12px;text-align:center}
+  #stormBtn::before{background:linear-gradient(180deg,#fff4ff,#e2b0ff 24%,#ffe14a 68%,#b45cff);box-shadow:inset 0 2px 0 #fff}
+  #stormBtn b{display:block;position:relative;z-index:1;font-size:1.35rem;line-height:1.05;white-space:normal}
+  #stormBtn small{display:block;position:relative;z-index:1;margin-top:3px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:.88rem;font-weight:800;letter-spacing:0;text-transform:none;color:#062038;white-space:normal}
+  #stormBtn #stormXp{display:flex;position:relative;z-index:1;width:max-content;max-width:100%;margin:4px auto 0}
+  #speedSpinCard,#miniSpinCard,#stormSpinCard{margin-top:-4px}
+  #wordBox{padding:8px 4px 10px}
+  #wordBox .quizpanel{width:100%;padding:2px 6px 12px}
+  .wordtitle{margin:0;text-align:center;font-size:clamp(2rem,9vw,2.7rem);line-height:.9;color:#ffe14a;text-shadow:0 4px 0 #1a0a40}
+  .wordmeta,.wordmsg{margin:2px 0;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:800;letter-spacing:0;text-transform:none}
+  .wordmeta{color:#efeaff;font-size:.95rem}
+  .wordmsg{min-height:1.3em;color:#ffe14a;font-size:1rem}
+  .wordmsg.bad{color:#ffd2ea}
+  .wboard{display:flex;flex-direction:column;gap:5px;margin:6px 0 8px}
+  .wrowtiles{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;perspective:520px}
+  .wtile{
+    height:50px;display:grid;place-items:center;border-radius:10px;
+    background:#241448;color:#fff;font-family:var(--timer);font-size:1.55rem;line-height:1;
+    box-shadow:inset 0 0 0 2px rgba(255,225,74,.35),0 3px 0 #090318;
+    transform-style:preserve-3d;
+  }
+  .wtile.filled{box-shadow:inset 0 0 0 2px #ffe14a,0 3px 0 #090318}
+  .wtile.g{background:#3ddc6a;color:#06210a;box-shadow:0 3px 0 #146b32}
+  .wtile.y{background:#ffe14a;color:#1a1200;box-shadow:0 3px 0 #a07800}
+  .wtile.x{background:#3a3358;color:#d9d3ea;box-shadow:0 3px 0 #090318}
+  .wtile.flip{animation:wordflip .46s ease forwards;animation-delay:calc(var(--d) * .15s)}
+  @keyframes wordflip{
+    0%{transform:rotateX(0);background:#241448;color:#fff}
+    46%{transform:rotateX(90deg);background:#241448;color:#fff}
+    54%{transform:rotateX(90deg)}
+    100%{transform:rotateX(0)}
+  }
+  .wrowtiles.shake{animation:wordshake .38s linear}
+  @keyframes wordshake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-7px)}
+    40%{transform:translateX(7px)}
+    60%{transform:translateX(-4px)}
+    80%{transform:translateX(4px)}
+  }
+  .wkeys{display:flex;flex-direction:column;gap:4px}
+  .wrow{display:flex;gap:3px;justify-content:center}
+  .wgap{flex:0.35}
+  .wkey{
+    flex:1;min-width:0;width:auto;min-height:48px;padding:0;border-radius:8px;
+    background:#241448;color:#fff;font-family:var(--display);font-size:1.05rem;letter-spacing:0;
+    box-shadow:0 3px 0 #090318;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  }
+  .wkey.wide{flex:1.45;font-size:.92rem}
+  .wkey:active{transform:translateY(2px)}
+  .wkey.g{background:#3ddc6a;color:#06210a}
+  .wkey.y{background:#ffe14a;color:#1a1200}
+  .wkey.x{background:#4a4568;color:#d9d3ea}
+  .wordend{text-align:center;margin:4px 0 8px}
+  .wordend .vic{font-size:clamp(2rem,9vw,2.8rem);line-height:.9;margin:0 0 6px;color:#ffe14a;text-shadow:0 4px 0 #1a0a40}
+  .wordendmsg{margin:0 0 8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:800;letter-spacing:0;text-transform:none;color:#efeaff;font-size:1.05rem;line-height:1.3}
+  #wordEnd .bigbtn{min-height:64px;font-size:1.25rem;margin:0}
+  .wordacts{display:flex;gap:8px}
+  .wordacts button{flex:1;min-width:0;min-height:48px;color:#ffe14a;background:transparent;font-size:1.05rem;text-transform:none}
+  #wordKeys[hidden],#wordEnd[hidden],#wordDaily[hidden],#stormBtn[hidden],#stormSpinCard[hidden]{display:none}
   #quizDone{color:#fff}
   #quizDone::before{background:linear-gradient(180deg,#6e63ff,#3a2ad4);box-shadow:inset 0 2px 0 rgba(255,255,255,.3)}
   li.loot-quiz{--rarity:#3aa0ff}
   li.loot-speed{--rarity:#3ad0ff}
   li.loot-mini{--rarity:#5dff4a}
+  li.loot-storm{--rarity:#b45cff}
   li.loot-paid{--rarity:#ffe14a}
   li.loot-xp{--rarity:#5dff4a}
   li.loot-xp.down{--rarity:#ff5d7a}
@@ -697,7 +758,7 @@
   .skillpop.boom .vic,.skillpop.boom .skillask,.skillpop.boom .skillprize{animation:vshake .75s linear}
   @keyframes rainbg{0%{background-position:0% 40%}50%{background-position:100% 60%}100%{background-position:0% 40%}}
   @media (prefers-reduced-motion:reduce){
-    .confetti i,.bigbtn::before,.over button::before,.over.boom .vic,.over.boom .big,.over.boom button,.over.boom .flash,.levelup,.xppop.go,.lvlup.boom .vic,.lvlup.boom .lvlrank,.qdiff.insanity,.qdiff.insanity::before,.qdiff.insanity::after,.qdiff.insanity .rainbow,.qxp.insanity,.qxp.insanity::before,.qxp.insanity::after,.qxp.insanity .rainbow,.qcard.insanity,.pbar i,.qskill::before,.skillpop,.skillpop.boom .vic,.skillpop.boom .skillask,.skillpop.boom .skillprize,.vcoin.go{animation:none;transition:none}
+    .confetti i,.bigbtn::before,.over button::before,.over.boom .vic,.over.boom .big,.over.boom button,.over.boom .flash,.levelup,.xppop.go,.lvlup.boom .vic,.lvlup.boom .lvlrank,.qdiff.insanity,.qdiff.insanity::before,.qdiff.insanity::after,.qdiff.insanity .rainbow,.qxp.insanity,.qxp.insanity::before,.qxp.insanity::after,.qxp.insanity .rainbow,.qcard.insanity,.pbar i,.qskill::before,.skillpop,.skillpop.boom .vic,.skillpop.boom .skillask,.skillpop.boom .skillprize,.vcoin.go,.wtile.flip,.wrowtiles.shake{animation:none;transition:none}
   }
 </style>
 </head>
@@ -833,6 +894,8 @@
     <button type="button" class="bigbtn" id="speedBtn"><b id="speedBtnLabel">⚡ Speed Run</b><span class="qxp quiz" id="speedXp">up to +145 XP</span><small id="speedSub">No personal best yet</small></button>
     <button type="button" class="bigbtn" id="miniBtn"><b id="miniBtnLabel">⚡ Mini Speed Run · 30 Qs</b><span class="qxp quiz" id="miniXp">up to +85 XP</span><small id="miniSub">No personal best yet</small></button>
     <button type="button" class="bigbtn" id="miniSpinCard" hidden>Spin the reward</button>
+    <button type="button" class="bigbtn" id="stormBtn"><b id="stormBtnLabel">Word Storm</b><span class="qxp quiz" id="stormXp">up to +50 XP</span><small id="stormSub">Daily word · 6 guesses</small></button>
+    <button type="button" class="bigbtn" id="stormSpinCard" hidden>Spin the reward</button>
     <p class="vowed" id="vowed">🪙 0 V-Bucks owed</p>
     <button type="button" class="bigbtn" id="speedSpinCard" hidden>Spin the reward</button>
     <div id="questList"></div>
@@ -863,6 +926,8 @@
     <div id="chalLevels"></div>
     <p class="chh" id="speedHead">Speed Run</p>
     <div id="chalSpeed"></div>
+    <p class="chh" id="stormHead">Word Storm</p>
+    <div id="chalStorm"></div>
     <p class="chh">Daily reward</p>
     <div id="chalDaily"></div>
     <p class="chh">Streak bonuses</p>
@@ -923,6 +988,63 @@
   </div>
   <button type="button" class="bigbtn" id="skillOk" hidden>Awesome</button>
 </div>
+<div class="quizbox" id="wordBox" aria-hidden="true">
+  <div class="confetti" id="wordBits" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="quizpanel">
+    <button type="button" id="wordBack" class="quizback">Back</button>
+    <p class="wordtitle" id="wordTitle">Word Storm</p>
+    <p class="wordmeta" id="wordMeta"></p>
+    <p class="wordmsg" id="wordMsg"></p>
+    <div class="wboard" id="wordBoard"></div>
+    <div class="wordend" id="wordEnd" hidden>
+      <p class="vic" id="wordEndTitle"></p>
+      <p class="wordendmsg" id="wordEndMsg"></p>
+      <button type="button" class="bigbtn" id="wordSpin" hidden>Spin the reward</button>
+    </div>
+    <div class="wkeys" id="wordKeys">
+      <div class="wrow">
+        <button type="button" class="wkey" data-letter="Q">Q</button>
+        <button type="button" class="wkey" data-letter="W">W</button>
+        <button type="button" class="wkey" data-letter="E">E</button>
+        <button type="button" class="wkey" data-letter="R">R</button>
+        <button type="button" class="wkey" data-letter="T">T</button>
+        <button type="button" class="wkey" data-letter="Y">Y</button>
+        <button type="button" class="wkey" data-letter="U">U</button>
+        <button type="button" class="wkey" data-letter="I">I</button>
+        <button type="button" class="wkey" data-letter="O">O</button>
+        <button type="button" class="wkey" data-letter="P">P</button>
+      </div>
+      <div class="wrow">
+        <i class="wgap"></i>
+        <button type="button" class="wkey" data-letter="A">A</button>
+        <button type="button" class="wkey" data-letter="S">S</button>
+        <button type="button" class="wkey" data-letter="D">D</button>
+        <button type="button" class="wkey" data-letter="F">F</button>
+        <button type="button" class="wkey" data-letter="G">G</button>
+        <button type="button" class="wkey" data-letter="H">H</button>
+        <button type="button" class="wkey" data-letter="J">J</button>
+        <button type="button" class="wkey" data-letter="K">K</button>
+        <button type="button" class="wkey" data-letter="L">L</button>
+        <i class="wgap"></i>
+      </div>
+      <div class="wrow">
+        <button type="button" class="wkey wide" data-letter="ENTER">Enter</button>
+        <button type="button" class="wkey" data-letter="Z">Z</button>
+        <button type="button" class="wkey" data-letter="X">X</button>
+        <button type="button" class="wkey" data-letter="C">C</button>
+        <button type="button" class="wkey" data-letter="V">V</button>
+        <button type="button" class="wkey" data-letter="B">B</button>
+        <button type="button" class="wkey" data-letter="N">N</button>
+        <button type="button" class="wkey" data-letter="M">M</button>
+        <button type="button" class="wkey wide" data-letter="DEL" aria-label="Delete">Del</button>
+      </div>
+    </div>
+    <div class="wordacts">
+      <button type="button" id="wordPractice">Practice</button>
+      <button type="button" id="wordDaily" hidden>Daily word</button>
+    </div>
+  </div>
+</div>
 <div class="daypop" id="dayPop" hidden>
   <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="daysheet">
@@ -934,7 +1056,7 @@
 </div>
 
 <script>
-const APP_VERSION="20261123a";
+const APP_VERSION="20261216a";
 const KEY='fionnTracker.v3';
 const STEP=5*60*1000;
 const $=id=>document.getElementById(id);
@@ -980,7 +1102,8 @@ const BUILTINS=[
   {id:'quiz15',title:'Perfect quiz, 15 out of 15',detail:'Every answer right on the times table quiz.'},
   {id:'questAny',title:'Claim any side quest',detail:'Done when a quest spin lands.'},
   {id:'questOne',title:'Claim one chosen quest',detail:'One quest from the list, the same all day.'},
-  {id:'focus',title:'Focus quiz, one times table',detail:'10 questions. 8 or more to pass.'}
+  {id:'focus',title:'Focus quiz, one times table',detail:'10 questions. 8 or more to pass.'},
+  {id:'storm',title:'Word Storm',detail:'Solve today’s five-letter word.'}
 ];
 function freshQuest(name,id,diff){
   return {id,name,uses:0,diff:diff||guessDiff(name),claimDay:'',claimN:0,mins:0,per:10,interval:100,checks:0,prize:'Big reward TBD',bonusXp:500,bonusSpins:5,mastered:false};
@@ -1142,7 +1265,7 @@ function normMiniRun(o){
   const phase=q.phase==='feedback'?'feedback':q.phase==='level'?'level':'ask';
   return {qs,lv,i,wrong,phase,lastOk:!!q.lastOk,elapsed:Math.max(0,Math.floor(Number(q.elapsed)||0)),runningSince:0,pen:Math.max(0,Math.floor(Number(q.pen)||0)),date:/^\d{4}-\d{2}-\d{2}$/.test(q.date)?q.date:'',lives};
 }
-function blank(){return {sound:false,totalMs:0,mode:'idle',endsAt:null,remainingMs:0,runMs:0,servedMs:0,alerted:false,log:[],quests:defaultQuests(),questRules:null,questQueue:[],masterSeed:true,insanitySeed:true,quizRun:null,quizSpins:0,quizRight:0,quizLevels:null,quizPlays:0,quizPlayDay:'',quizNote:'',quizBump:0,speedRun:null,speedPb:0,speedDay:'',speedN:0,speedSpins:0,speedSet:null,speedFmt:60,miniRun:null,miniPb:0,miniDay:'',miniN:0,miniSpins:0,vbucks:0,dailySpins:0,dailyStreak:0,dailyBest:0,dailyLast:'',dailyDone:[],dailyToday:null,dailyQueue:[],dailyPop:null,focusRun:null,focusLast:null,dailySet:null,xp:0,level:1,xpSet:null,xpStart:'',xpCheck:'',masterDays:[],missLog:[],xpNotice:null,skillCue:''};}
+function blank(){return {sound:false,totalMs:0,mode:'idle',endsAt:null,remainingMs:0,runMs:0,servedMs:0,alerted:false,log:[],quests:defaultQuests(),questRules:null,questQueue:[],masterSeed:true,insanitySeed:true,quizRun:null,quizSpins:0,quizRight:0,quizLevels:null,quizPlays:0,quizPlayDay:'',quizNote:'',quizBump:0,speedRun:null,speedPb:0,speedDay:'',speedN:0,speedSpins:0,speedSet:null,speedFmt:60,miniRun:null,miniPb:0,miniDay:'',miniN:0,miniSpins:0,vbucks:0,dailySpins:0,dailyStreak:0,dailyBest:0,dailyLast:'',dailyDone:[],dailyToday:null,dailyQueue:[],dailyPop:null,focusRun:null,focusLast:null,dailySet:null,xp:0,level:1,xpSet:null,xpStart:'',xpCheck:'',masterDays:[],missLog:[],xpNotice:null,skillCue:'',stormOn:true,storm:null,stormPrac:null,stormPaid:'',stormLast:'',stormStreak:0,stormBest:0,stormBestStreak:0,stormSpins:0};}
 function normMissLog(o){
   const src=Array.isArray(o&&o.missLog)?o.missLog:[];
   const by={};
@@ -1249,6 +1372,15 @@ function norm(o){
   S.miniDay=/^\d{4}-\d{2}-\d{2}$/.test(o&&o.miniDay)?o.miniDay:'';
   S.miniN=Math.max(0,Math.min(99,Math.floor(Number(o&&o.miniN)||0)));
   S.miniSpins=Math.max(0,Math.min(10,Math.floor(Number(o&&o.miniSpins)||0)));
+  S.stormOn=!(o&&o.stormOn===false);
+  S.storm=normStorm(o&&o.storm,true);
+  S.stormPrac=normStorm(o&&o.stormPrac,false);
+  S.stormPaid=/^\d{4}-\d{2}-\d{2}$/.test(o&&o.stormPaid)?o.stormPaid:'';
+  S.stormLast=/^\d{4}-\d{2}-\d{2}$/.test(o&&o.stormLast)?o.stormLast:'';
+  S.stormStreak=clampInt(o&&o.stormStreak,0,9999,0);
+  S.stormBest=clampInt(o&&o.stormBest,0,6,0);
+  S.stormBestStreak=clampInt(o&&o.stormBestStreak,0,9999,0);
+  S.stormSpins=clampInt(o&&o.stormSpins,0,10,0);
   S.vbucks=Math.max(0,Math.min(100000,Math.floor(Number(o&&o.vbucks)||0)));
   if(S.quizSpins>0)S.quizRun=null;
   applyDaily(S,o);
@@ -1311,6 +1443,57 @@ function fromOld(o){
   return norm(S);
 }
 function readKey(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+const STORM_ANSWER_LIST="acorn,alien,angel,apple,april,bacon,bagel,baker,balls,beach,beans,bears,bells,belly,bench,berry,bikes,birds,bison,black,block,boats,books,boots,boxes,brain,brave,bread,brick,brush,buddy,build,bunny,cabin,camel,candy,cards,catch,chair,chalk,chess,chick,child,chips,chili,class,clean,climb,clock,clown,cloud,coast,coach,coins,comet,count,cover,crabs,craft,crane,cream,crown,daisy,dance,daddy,dolls,donut,dream,dress,drink,drums,ducks,eagle,early,earth,eight,elbow,enjoy,fairy,feast,fence,field,first,flour,fresh,fries,frogs,frost,fruit,fudge,funny,games,giant,gifts,girls,glass,globe,glove,goals,goose,grape,grass,gravy,great,green,group,hands,happy,heart,helps,heron,hills,hippo,honey,horse,hotel,house,igloo,jelly,jokes,juice,jumps,kicks,kitty,kites,knees,koala,lakes,later,laugh,learn,lemon,light,lilac,llama,lolly,lorry,lucky,lunch,magic,mango,maple,march,maths,medal,melon,messy,money,month,moose,mouse,mouth,music,mummy,nanny,nests,night,notes,nurse,ocean,olive,onion,otter,paint,panda,pants,paper,parks,party,pasta,peach,pedal,petal,phone,photo,piano,pilot,pizza,plain,plant,plate,plays,poppy,porch,prize,proud,pupil,puppy,queen,quick,quiet,radio,rainy,raven,reads,ready,river,robin,robot,rocks,roses,round,ruler,salad,sandy,sauce,score,seeds,seven,share,shark,sheep,shell,ships,shirt,shoes,short,skate,skirt,skunk,sleep,slide,small,smart,smile,snack,snail,snake,snowy,socks,songs,sound,space,spell,spice,spoon,sport,stack,stars,start,stone,store,storm,story,sugar,sunny,super,sweet,swims,swing,table,tacos,teach,teddy,teeth,tents,think,third,three,throw,thumb,tiger,times,title,toads,toast,today,tooth,towel,tower,track,train,trees,truck,tulip,uncle,under,wagon,water,waves,wheat,wheel,whale,white,windy,wings,woods,world,write,yeast,yummy,zebra";
+const STORM_EXTRA_LIST="about,above,admit,adult,after,again,agent,agree,ahead,alert,alive,allow,alone,along,alter,anger,angle,angry,apart,apply,areas,argue,arise,armed,armor,aroma,aside,asked,asset,avoid,awake,award,aware,badly,based,basic,basis,began,begin,being,below,birth,blade,blame,bland,blast,blaze,bleed,blend,bless,blind,blown,blows,board,boast,bonus,boost,booth,bound,boxer,braid,brake,brand,brass,break,breed,bride,brief,bring,broad,broke,brown,built,bunch,buyer,cable,carry,cause,chain,charm,chart,chase,cheap,cheat,check,cheek,cheer,chest,chief,chill,chime,china,chose,civil,claim,clear,click,cling,close,cloth,could,court,crack,crash,crazy,crime,cross,crowd,crude,cruel,crush,curve,cycle,daily,dairy,dated,dealt,delay,delta,dense,depot,depth,derby,deter,ditch,doubt,dough,dozen,draft,drain,drake,drama,drank,drawn,dried,drift,drill,drive,drove,drown,dying,eager,eaten,elect,elite,empty,enter,equal,error,event,every,exact,exist,extra,faced,facts,fails,faith,false,fatal,fault,favor,fewer,fiber,fifth,fifty,fight,final,fixed,flags,flash,flask,flats,fleet,flesh,flock,flood,fluid,focus,force,forge,forty,found,fried,front,froze,fully,gamma,gauge,given,gives,glory,going,grace,grade,grain,grand,grant,greed,grown,guard,guess,guest,guide,habit,harsh,haste,hasty,hatch,haven,heavy,hello,hence,herbs,hinge,hints,hobby,honor,human,humor,hurry,ideal,image,index,inner,input,jewel,joins,judge,keeps,kings,knock,labor,layer,leaks,leans,leave,level,limit,linen,liver,lobby,local,lodge,logic,loved,lover,lower,lying,macro,madam,madly,major,match,maybe,mayor,meals,media,mercy,merry,metal,meter,midst,might,minor,minus,moral,motel,motor,mount,movie,nasty,naval,needs,never,newer,newly,ninth,noble,novel,nylon,offer,often,opera,order,other,outer,owned,owner,panel,paste,patio,pause,penny,phase,piece,pitch,pivot,place,plane,plaza,plead,plots,poker,polar,pound,power,press,price,pride,prime,print,prior,proof,prove,query,quote,raise,rally,ranch,range,rapid,rates,ratio,reach,react,realm,rebel,refer,reign,relax,relay,renew,repay,reply,rider,ridge,right,rigid,risky,sadly,salty,scare,scene,scent,seize,sense,serve,setup,shade,shady,shake,shall,shame,shape,sharp,sheer,sheet,shift,shock,shone,shout,sight,silly,since,sixth,sized,skies,skill,slate,slept,slice,slime,slope,smell,smoke,sneak,soaps,solid,sorry,south,spade,spark,speak,speed,spicy,spill,spine,spite,split,spoil,spoke,spray,staff,stage,stain,stake,stale,stand,stare,stark,state,steak,steam,steel,steep,stern,still,stole,stood,stove,strap,straw,strip,stuck,study,stuff,style,suite,swift,swiss,taken,taste,tempo,tends,tenth,thank,theft,their,theme,there,these,thief,thing,those,tight,tiles,tired,token,topic,total,touch,tough,trace,trade,trait,trash,treat,trend,trial,tribe,trick,tried,trips,truly,trunk,trust,truth,tutor,twice,twist,union,unite,unity,until,upper,upset,urban,usage,usual,vague,valid,value,vault,video,vigor,villa,vinyl,visit,vital,vivid,voice,voter,vowel,waist,wakes,weary,weeks,weird,where,which,while,whole,whose,wider,wiped,wired,woman,women,worry,worse,worst,would,wrong,wrote,yield,youth,zones,comes,doing,looks,loves,likes,wants,takes,makes,finds,saves,fixes,tries,stops,waits,turns,spins,rolls,flips,opens,shuts,tells,talks,sings,claps,hears,color,pinky,blues,rhino,lemur,sloth,gecko,swans,seals,trout,perch,piggy,aunty,footy,sushi,curry,cakes,syrup,grill,crust,ramen,salsa,cocoa,using,words,years,buses,comic,chirp,apron,arrow,aisle,alley,aloud,adore,audio,banks,bases,batch,beads,beams,beeps,belts,bends,bingo,biker,camps,cargo,carts,cedar,chunk,civic,clams,clubs,crate,crawl,croak,crumb,floor,scarf,skips,walks,couch,bones,abide,abuse,acres,acted,added,adopt,aging,agony,aided,aimed,among,amuse,ankle,awful,awoke,bloom,cliff,coats,creek,crisp,deals,dirty,fancy,fever,flame,flies,float,flute,frame,greet,ivory,jeans,juicy,label,lamps,large,noise,north,patch,peace,pearl,poems,point,quilt,rocky,rough,route,royal,rural,scale,scout,shelf,shine,solar,squad,stair,stamp,stick,stool,stork,thick,trail,watch,yacht,young,actor,badge,digit,alarm,kayak,coral,draws,fluff,finch,disco,farms,walls,banjo,canoe,broom,amber,diary,fuzzy,blank,album,dizzy,orbit,atlas,vases";
+const STORM_BAN={POOPS:1,POOPY:1,FARTS:1,FARTY:1,BUTTS:1,BUTTY:1,DUMMY:1,HATED:1,HATES:1,KILLS:1,DEATH:1,BLOOD:1,BLOODY:1,GHOST:1,DEVIL:1,DAMNS:1,CRAPS:1,PISSY:1,SHITS:1,FUCKS:1,SLUTS:1,BITCH:1,NAKED:1,PENIS:1,BOOBS:1,BOOBY:1,RAPES:1,RAPED:1,KNIFE:1,BOMBS:1,SCARY:1,DEMON:1,WITCH:1,SKULL:1,GRAVE:1,IDIOT:1,MORON:1,LOSER:1,DORKS:1,WHORE:1,VOMIT:1,FECES:1,URINE:1,DRUNK:1,DRUGS:1,PUKES:1};
+function stormList(s){
+  const out=[];
+  const seen={};
+  String(s||'').toUpperCase().split(/[^A-Z]+/).forEach(w=>{
+    if(w.length!==5||seen[w]||STORM_BAN[w])return;
+    seen[w]=1;
+    out.push(w);
+  });
+  return out;
+}
+const STORM_ANSWERS=stormList(STORM_ANSWER_LIST);
+const STORM_VALID=new Set(STORM_ANSWERS.concat(stormList(STORM_EXTRA_LIST)));
+const STORM_XP={1:50,2:40,3:30,4:20,5:15,6:10};
+function stormAnswer(day){return STORM_ANSWERS[dayHash(day)%STORM_ANSWERS.length]}
+function normStorm(raw,daily){
+  if(!raw||typeof raw!=='object')return null;
+  let word='';
+  if(!daily){
+    word=String(raw.word||'').toUpperCase();
+    if(STORM_ANSWERS.indexOf(word)<0)return null;
+  }
+  const date=/^\d{4}-\d{2}-\d{2}$/.test(raw.date)?raw.date:'';
+  if(daily&&date!==londonDay())return null;
+  const answer=daily?stormAnswer(date):word;
+  const guesses=[];
+  let status='play';
+  if(Array.isArray(raw.guesses)){
+    for(let i=0;i<raw.guesses.length&&guesses.length<6;i++){
+      const g=String(raw.guesses[i]||'').toUpperCase();
+      if(!STORM_VALID.has(g))continue;
+      guesses.push(g);
+      if(g===answer){status='win';break}
+    }
+  }
+  if(status!=='win'&&guesses.length>=6)status='lose';
+  let current='';
+  if(status==='play')current=String(raw.current||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,5);
+  const rec={guesses,current,status};
+  if(daily)rec.date=date;
+  else rec.word=word;
+  if(status==='win'){
+    const table={1:50,2:40,3:30,4:20,5:15,6:10};
+    rec.paid=daily&&raw.paid!==false;
+    rec.rewardXp=rec.paid?clampInt(raw.rewardXp,0,50,table[guesses.length]||0):0;
+  }
+  return rec;
+}
+
 let speedFormatNote='';
 const existing=readKey(KEY);
 let S=existing?norm(existing):fromOld(readKey('fionnTracker.v2')||readKey('fionnTracker.v1'));
@@ -1408,6 +1591,7 @@ function logLine(e){
   else if(e.kind==='quiz')label=esc(e.note||'Times Table Quiz')+', '+(e.rarity?esc(e.rarity)+' ':'')+'-'+clock(e.ms);
   else if(e.kind==='speed')label=e.rarity?esc(e.note||'Speed Run')+', '+esc(e.rarity)+' -'+clock(e.ms):esc(e.note||'Speed Run');
   else if(e.kind==='mini')label=e.rarity?esc(e.note||'Mini Speed Run')+', '+esc(e.rarity)+' -'+clock(e.ms):esc(e.note||'Mini Speed Run');
+  else if(e.kind==='storm')label=e.rarity?esc(e.note||'Word Storm')+', '+esc(e.rarity)+' -'+clock(e.ms):esc(e.note||'Word Storm');
   else if(e.kind==='paid')label=esc(e.note||'Paid V-Bucks');
   else if(e.kind==='manual')label=e.note==='credit'?'Manual +'+clock(e.ms)+' credit':'Manual '+(e.note==='−'?'−':'+')+clock(e.ms);
   else if(e.kind==='daily'){
@@ -1423,7 +1607,7 @@ function logLine(e){
   else if(e.kind==='skill')label='🏆 Mastered: '+esc(e.note||'Skill Check');
   else return '';
   if(e.xp&&e.kind!=='xp'&&e.kind!=='miss')label+=' · '+(e.xp>0?'+':'')+e.xp+' XP';
-  const note=e.kind==='quest'||e.kind==='quiz'||e.kind==='speed'||e.kind==='mini'||e.kind==='paid'||e.kind==='manual'||e.kind==='daily'||e.kind==='xp'||e.kind==='miss'||e.kind==='skill'?'':(e.note?' · '+esc(e.note):'');
+  const note=e.kind==='quest'||e.kind==='quiz'||e.kind==='speed'||e.kind==='mini'||e.kind==='storm'||e.kind==='paid'||e.kind==='manual'||e.kind==='daily'||e.kind==='xp'||e.kind==='miss'||e.kind==='skill'?'':(e.note?' · '+esc(e.note):'');
   const used=e.kind==='served'||e.kind==='clear'?' used':'';
   const rar=e.rarity?esc(String(e.rarity).toLowerCase()):'';
   const down=e.xp<0?' down':'';
@@ -2182,13 +2366,13 @@ const QUIZ_W={COMMON:42,UNCOMMON:32,RARE:14,EPIC:7,LEGENDARY:3,MYTHIC:2};
 const HARD_W={COMMON:36,UNCOMMON:33,RARE:16,EPIC:8,LEGENDARY:5,MYTHIC:2};
 let wheelRot=0,spinning=false,spinGen=0,cueTimers=[];
 function weightsFor(kind){
-  if(kind==='quiz'||kind==='daily'||kind==='medium'||kind==='speed'||kind==='mini')return PRIZES.map(p=>({...p,w:QUIZ_W[p.name]}));
+  if(kind==='quiz'||kind==='daily'||kind==='medium'||kind==='speed'||kind==='mini'||kind==='storm')return PRIZES.map(p=>({...p,w:QUIZ_W[p.name]}));
   if(kind==='hard'||kind==='master'||kind==='insanity')return PRIZES.map(p=>({...p,w:HARD_W[p.name]}));
   return PRIZES;
 }
 function wheelMode(kind){
   if(kind==='hard'||kind==='master'||kind==='insanity')return 'hard';
-  if(kind==='quiz'||kind==='daily'||kind==='medium'||kind==='speed'||kind==='mini')return 'quiz';
+  if(kind==='quiz'||kind==='daily'||kind==='medium'||kind==='speed'||kind==='mini'||kind==='storm')return 'quiz';
   return 'normal';
 }
 function boostTitle(kind){
@@ -2196,6 +2380,7 @@ function boostTitle(kind){
   if(kind==='quiz')return 'Quiz boost';
   if(kind==='speed')return 'Speed boost';
   if(kind==='mini')return 'Mini boost';
+  if(kind==='storm')return 'Storm boost';
   if(kind==='medium')return 'Medium boost';
   if(kind==='hard')return 'Hard boost';
   if(kind==='master')return 'Master';
@@ -2216,7 +2401,7 @@ function prizeLayout(list){
 function paintBoost(kind,table){
   const boost=$('quizBoost');
   const title=boostTitle(kind);
-  $('wheelBox').classList.toggle('boosted',kind==='quiz'||kind==='daily'||kind==='medium'||kind==='speed'||kind==='mini'||kind==='hard'||kind==='master'||kind==='insanity');
+  $('wheelBox').classList.toggle('boosted',kind==='quiz'||kind==='daily'||kind==='medium'||kind==='speed'||kind==='mini'||kind==='storm'||kind==='hard'||kind==='master'||kind==='insanity');
   boost.hidden=!title;
   if(!title)return;
   boost.innerHTML='<b>'+title+'</b><span class="qodds">'+table.map(p=>'<i style="color:'+p.color+'">'+p.w+'%</i>').join('')+'</span>';
@@ -2412,6 +2597,7 @@ function openSpin(questName,questId,logKind){
   if(logKind==='quiz'&&!(S.quizSpins>0))return;
   if(logKind==='speed'&&!(S.speedSpins>0))return;
   if(logKind==='mini'&&!(S.miniSpins>0))return;
+  if(logKind==='storm'&&!(S.stormSpins>0))return;
   if(logKind==='daily'&&!(S.dailySpins>0))return;
   const questSpin=DIFFS.indexOf(logKind)>=0;
   if(questSpin&&!S.questQueue.some(x=>x.id===questId&&x.diff===logKind))return;
@@ -2461,6 +2647,7 @@ function openSpin(questName,questId,logKind){
     if(logKind==='quiz'&&S.quizSpins>0)S.quizSpins--;
     if(logKind==='speed'&&S.speedSpins>0)S.speedSpins--;
     if(logKind==='mini'&&S.miniSpins>0)S.miniSpins--;
+    if(logKind==='storm'&&S.stormSpins>0)S.stormSpins--;
     if(logKind==='daily'&&S.dailySpins>0){
       S.dailySpins--;
       if(S.dailyQueue&&S.dailyQueue.length)note=S.dailyQueue.shift();
@@ -2470,6 +2657,7 @@ function openSpin(questName,questId,logKind){
     save();
     render();
     if($('quizBox').classList.contains('on'))paintQuiz();
+    if($('wordBox').classList.contains('on'))paintWord();
     showReveal(prize,note,cut);
     raritySting(prize);
     const vib={COMMON:[35],UNCOMMON:[45,30,55],RARE:[50,30,55,30,90],EPIC:[60,35,70,35,120,40,160],LEGENDARY:[70,40,80,40,90,40,180,50,240],MYTHIC:[90,40,90,40,100,40,160,50,240,60,320]}[prize.name]||[40];
@@ -2658,6 +2846,14 @@ function paintQuizCard(){
   if($('miniSpinCard')){
     $('miniSpinCard').hidden=!(S.miniSpins>0);
     $('miniSpinCard').textContent=S.miniSpins===1?'Spin the Mini reward':'Spin the Mini reward · '+S.miniSpins+' left';
+  }
+  settleStormStreak();
+  if($('stormBtn'))$('stormBtn').hidden=S.stormOn===false;
+  if($('stormXp'))$('stormXp').textContent='up to +50 XP';
+  if($('stormSub'))$('stormSub').textContent=stormCardLine();
+  if($('stormSpinCard')){
+    $('stormSpinCard').hidden=S.stormOn===false||!(S.stormSpins>0);
+    $('stormSpinCard').textContent=S.stormSpins===1?'Spin the reward':'Spin the reward · '+S.stormSpins+' left';
   }
   if($('vowed'))$('vowed').textContent='🪙 '+(S.vbucks||0)+' V-Bucks owed';
 }
@@ -3048,6 +3244,7 @@ function endMiniLives(run){
 }
 function openSpeed(){
   if(S.mode==='done')return;
+  closeWord();
   parkSpeed();
   $('quizBox').dataset.face='speed';
   $('quizBox').classList.add('on');
@@ -3065,6 +3262,7 @@ function openSpeed(){
 }
 function openMini(){
   if(S.mode==='done')return;
+  closeWord();
   parkSpeed();
   $('quizBox').dataset.face='mini';
   $('quizBox').classList.add('on');
@@ -3082,6 +3280,7 @@ function openMini(){
 }
 function openQuiz(){
   if(S.mode==='done')return;
+  closeWord();
   parkSpeed();
   $('quizBox').dataset.face='main';
   $('quizBox').dataset.speed='';
@@ -3321,7 +3520,7 @@ window.addEventListener('pageshow',onWake);
 window.addEventListener('focus',onWake);
 function defaultDailySet(){
   return {
-    pool:{quiz13:true,quiz15:true,questAny:true,questOne:true,focus:true},
+    pool:{quiz13:true,quiz15:true,questAny:true,questOne:true,focus:true,storm:true},
     custom:[],
     daily:{kind:'spins',n:1},
     miles:[
@@ -3452,7 +3651,11 @@ function dayHash(iso){
 }
 function enabledIds(){
   const ids=[];
-  BUILTINS.forEach(b=>{if(S.dailySet.pool[b.id]!==false)ids.push(b.id)});
+  BUILTINS.forEach(b=>{
+    if(S.dailySet.pool[b.id]===false)return;
+    if(b.id==='storm'&&S.stormOn===false)return;
+    ids.push(b.id);
+  });
   S.dailySet.custom.forEach(c=>{if(c.on&&c.name)ids.push('c:'+c.id)});
   ids.sort();
   return ids;
@@ -3518,6 +3721,7 @@ function taskText(t){
     return 'Claim '+t.questName+'.';
   }
   if(t.id==='focus')return 'Score 8 or more on the '+t.table+' times table. 10 questions.';
+  if(t.id==='storm')return 'Solve today’s Word Storm.';
   return t.name||'A challenge from Gus.';
 }
 function grantDailyRewards(){
@@ -3619,6 +3823,7 @@ function newFocus(table){
 }
 function openFocus(){
   if(S.mode==='done')return;
+  closeWord();
   parkSpeed();
   $('quizBox').dataset.face='focus';
   $('quizBox').dataset.speed='';
@@ -3642,6 +3847,7 @@ function paintDay(){
   let progress=false;
   if(t&&(t.id==='quiz13'||t.id==='quiz15')&&S.quizRun)progress=true;
   if(t&&t.id==='focus'&&S.focusRun)progress=true;
+  if(t&&t.id==='storm'&&S.storm&&S.storm.date===today&&S.storm.status==='play'&&(S.storm.guesses.length||S.storm.current))progress=true;
   status.textContent=done?'Done':progress?'In progress':(t&&t.id?'Not started':'Waiting');
   status.className='daystatus'+(done?' done':'');
   const next=(S.dailySet.miles||[]).find(m=>m.days>S.dailyStreak);
@@ -3672,6 +3878,11 @@ function paintDay(){
   }else if(t.id==='focus'){
     go.hidden=false;
     go.textContent=S.focusRun?'Continue':'Start the '+t.table+'s';
+  }else if(t.id==='storm'){
+    go.hidden=false;
+    const live=S.storm&&S.storm.date===today&&S.storm.status==='play'&&(S.storm.guesses.length||S.storm.current);
+    const seen=S.storm&&S.storm.date===today&&S.storm.status==='lose';
+    go.textContent=live?'Continue Word Storm':seen?'See the word':'Play Word Storm';
   }else if(!(t.id==='questAny'||(t.id==='questOne'&&S.quests.some(q=>q.id===t.questId))))mark.hidden=false;
 }
 function maybeDayPop(){
@@ -3701,6 +3912,7 @@ function paintChallenges(){
   paintInsanity();
   if($('chalLevels'))$('chalLevels').innerHTML=QUIZ_LEVELS.map((_,i)=>levelEditor(i)).join('');
   paintSpeedSettings();
+  paintStormSettings();
   paintXp();
 }
 function paintInsanity(){
@@ -3894,11 +4106,314 @@ function bumpReward(scope,field,dir,i){
     S.dailySet.miles.sort((a,b)=>a.days-b.days);
   }else m.n=clampReward(m.kind,m.n+dir);
 }
+let stormFace='daily';
+let stormLock=false;
+let stormAnim=-1;
+let stormGen=0;
+let stormHint='';
+let stormHintTimer=0;
+let stormShakeRow=-1;
+let stormShakeTimer=0;
+let wordDownAt=0;
+function stormBoard(){return stormFace==='practice'?S.stormPrac:S.storm}
+function stormAnswerOf(b){
+  if(!b)return '';
+  if(b.word)return b.word;
+  return stormAnswer(b.date||londonDay());
+}
+function stormMarks(guess,answer){
+  const res=['x','x','x','x','x'];
+  const left={};
+  guess=String(guess||'');
+  answer=String(answer||'');
+  for(let i=0;i<5;i++){
+    if(guess[i]===answer[i])res[i]='g';
+    else left[answer[i]]=(left[answer[i]]||0)+1;
+  }
+  for(let i=0;i<5;i++){
+    if(res[i]==='g')continue;
+    if(left[guess[i]]){res[i]='y';left[guess[i]]--}
+  }
+  return res;
+}
+function stormKeyMarks(guesses,answer){
+  const best={};
+  const rank={x:1,y:2,g:3};
+  (guesses||[]).forEach(g=>{
+    const marks=stormMarks(g,answer);
+    for(let i=0;i<5;i++){
+      const L=g[i];
+      if(!best[L]||rank[marks[i]]>rank[best[L]])best[L]=marks[i];
+    }
+  });
+  return best;
+}
+function settleStormStreak(){
+  if(!S.stormLast||!(S.stormStreak>0))return;
+  const gap=dayNum(londonDay())-dayNum(S.stormLast);
+  if(gap>1){S.stormStreak=0;save()}
+}
+function stormCardLine(){
+  const today=londonDay();
+  const b=S.storm&&S.storm.date===today?S.storm:null;
+  const streak=S.stormStreak||0;
+  const best=S.stormBest||0;
+  const tail=(streak||best)?('Streak '+streak+(best?' · Best '+best:'')):'Daily word · 6 guesses';
+  if(b&&b.status==='win')return 'Solved today · Streak '+streak+(best?' · Best '+best:'');
+  if(b&&b.status==='lose')return 'Revealed today · Streak '+streak;
+  if(b&&b.status==='play'&&(b.guesses.length||b.current))return 'Continue · '+tail;
+  return tail;
+}
+function stormEnsure(){
+  settleStormStreak();
+  const today=londonDay();
+  if(!S.storm||S.storm.date!==today)S.storm={date:today,guesses:[],current:'',status:'play'};
+}
+function newPractice(){
+  const avoid=stormAnswer(londonDay());
+  let word=avoid;
+  for(let i=0;i<12&&word===avoid;i++)word=STORM_ANSWERS[Math.floor(Math.random()*STORM_ANSWERS.length)];
+  S.stormPrac={word,guesses:[],current:'',status:'play'};
+  save();
+}
+function closeWord(){
+  const box=$('wordBox');
+  if(!box||!box.classList.contains('on'))return;
+  box.classList.remove('on');
+  box.setAttribute('aria-hidden','true');
+  if($('wordBits'))$('wordBits').hidden=true;
+}
+function openWord(mode){
+  if(S.mode==='done')return;
+  if($('quizBox').classList.contains('on'))closeQuiz();
+  parkSpeed();
+  stormFace=mode==='practice'?'practice':'daily';
+  stormGen++;
+  stormLock=false;
+  stormAnim=-1;
+  stormHint='';
+  if(stormFace==='practice'){
+    if(!S.stormPrac||S.stormPrac.status!=='play')newPractice();
+  }else stormEnsure();
+  $('wordBox').classList.add('on');
+  $('wordBox').setAttribute('aria-hidden','false');
+  paintWord();
+}
+function stormOnWin(b){
+  if(stormFace==='practice'){b.paid=false;b.rewardXp=0;return}
+  const n=b.guesses.length;
+  const today=londonDay();
+  if(S.stormLast!==today){
+    const gap=S.stormLast?dayNum(today)-dayNum(S.stormLast):99;
+    S.stormStreak=gap===1?(S.stormStreak||0)+1:1;
+    if(S.stormStreak>(S.stormBestStreak||0))S.stormBestStreak=S.stormStreak;
+    S.stormLast=today;
+  }
+  if(!S.stormBest||n<S.stormBest)S.stormBest=n;
+  if(S.stormPaid!==today){
+    const got=grantXp(STORM_XP[n]||0);
+    S.stormSpins=Math.min(10,(S.stormSpins||0)+1);
+    S.stormPaid=today;
+    b.paid=true;
+    b.rewardXp=got;
+    pushLog({t:Date.now(),kind:'storm',ms:0,note:'Word Storm in '+n,xp:got||0});
+  }else{
+    b.paid=false;
+    b.rewardXp=0;
+    pushLog({t:Date.now(),kind:'storm',ms:0,note:'Word Storm in '+n+' (already rewarded)'});
+  }
+  syncDaily();
+  if(S.dailyToday&&S.dailyToday.id==='storm'&&S.dailyLast!==today)completeDaily();
+  else render();
+  if(navigator.vibrate)navigator.vibrate([30,40,30,40,90]);
+}
+function stormOnLose(){
+  if(stormFace==='practice')return;
+  pushLog({t:Date.now(),kind:'storm',ms:0,note:'Word Storm missed'});
+}
+function stormNote(text){
+  stormHint=text;
+  clearTimeout(stormHintTimer);
+  paintWord();
+  stormHintTimer=setTimeout(()=>{stormHint='';if($('wordBox').classList.contains('on')&&!stormLock)paintWord()},1400);
+}
+function stormShake(){
+  const b=stormBoard();
+  stormShakeRow=b?b.guesses.length:0;
+  clearTimeout(stormShakeTimer);
+  stormShakeTimer=setTimeout(()=>{stormShakeRow=-1;if($('wordBox').classList.contains('on')&&!stormLock)paintWord()},420);
+}
+function stormSubmit(){
+  if(stormLock)return;
+  const b=stormBoard();
+  if(!b||b.status!=='play')return;
+  const w=b.current;
+  if(w.length<5){stormShake();stormNote('Need 5 letters');return}
+  if(!STORM_VALID.has(w)){stormShake();stormNote('Not in the word list');return}
+  if(b.guesses.indexOf(w)>=0){stormShake();stormNote('Already tried');return}
+  b.guesses.push(w);
+  b.current='';
+  stormHint='';
+  const answer=stormAnswerOf(b);
+  if(w===answer){b.status='win';stormOnWin(b)}
+  else if(b.guesses.length>=6){b.status='lose';stormOnLose()}
+  stormAnim=b.guesses.length-1;
+  const gen=++stormGen;
+  stormLock=true;
+  save();
+  paintWord();
+  setTimeout(()=>{
+    if(gen!==stormGen)return;
+    stormLock=false;
+    stormAnim=-1;
+    if($('wordBox').classList.contains('on'))paintWord();
+  },1050);
+}
+function stormKey(k){
+  if(stormLock)return;
+  const b=stormBoard();
+  if(!b||b.status!=='play')return;
+  if(k==='ENTER'){stormSubmit();return}
+  if(k==='DEL'){
+    if(!b.current)return;
+    b.current=b.current.slice(0,-1);
+    save();
+    paintWord();
+    return;
+  }
+  if(/^[A-Z]$/.test(k)&&b.current.length<5){
+    b.current+=k;
+    save();
+    paintWord();
+  }
+}
+function paintWord(){
+  const b=stormBoard();
+  const practice=stormFace==='practice';
+  const answer=b?stormAnswerOf(b):'';
+  const rows=[];
+  for(let r=0;r<6;r++){
+    let letters='';
+    let marks=null;
+    if(b&&b.guesses[r]){letters=b.guesses[r];marks=stormMarks(letters,answer)}
+    else if(b&&b.status==='play'&&r===b.guesses.length)letters=b.current||'';
+    const flip=stormAnim===r&&!!marks;
+    const cells=[];
+    for(let c=0;c<5;c++){
+      const ch=letters[c]||'';
+      const mark=marks?marks[c]:'';
+      const cls='wtile'+(mark?' '+mark:'')+(ch&&!mark?' filled':'')+(flip?' flip':'');
+      cells.push('<div class="'+cls+'"'+(flip?' style="--d:'+c+'"':'')+'>'+esc(ch)+'</div>');
+    }
+    rows.push('<div class="wrowtiles'+(stormShakeRow===r?' shake':'')+'">'+cells.join('')+'</div>');
+  }
+  $('wordBoard').innerHTML=rows.join('');
+  const keys=stormKeyMarks(b?b.guesses:[],answer);
+  document.querySelectorAll('#wordKeys [data-letter]').forEach(btn=>{
+    const L=btn.dataset.letter;
+    btn.classList.remove('g','y','x');
+    if(keys[L])btn.classList.add(keys[L]);
+  });
+  const streak=S.stormStreak||0;
+  const best=S.stormBest?('Best '+S.stormBest):'No best yet';
+  let where='Daily';
+  if(practice)where='Practice';
+  else if(b&&b.status==='win')where='Solved';
+  else if(b&&b.status==='lose')where='Revealed';
+  $('wordMeta').textContent=where+' · Streak '+streak+' · '+best;
+  const msg=$('wordMsg');
+  msg.classList.toggle('bad',!!stormHint);
+  if(stormHint)msg.textContent=stormHint;
+  else if(!b||b.status==='play')msg.textContent=practice?'Practice word. No rewards.':'Guess today’s word';
+  else msg.textContent='';
+  const over=b&&b.status!=='play';
+  $('wordKeys').hidden=!!over;
+  const end=$('wordEnd');
+  end.hidden=!over;
+  $('wordBits').hidden=!(b&&b.status==='win');
+  if(over){
+    if(b.status==='win'){
+      $('wordEndTitle').textContent=practice?'Practice clear!':'Storm cleared!';
+      if(practice)$('wordEndMsg').textContent='No reward on a practice word.';
+      else if(b.paid)$('wordEndMsg').textContent='Got it in '+b.guesses.length+'. +'+(b.rewardXp||0)+' XP and 1 spin.';
+      else $('wordEndMsg').textContent='Got it in '+b.guesses.length+'. Already rewarded today.';
+    }else{
+      $('wordEndTitle').textContent='Not this time';
+      $('wordEndMsg').textContent='The word was '+answer+'.'+(practice?'':' No reward.');
+    }
+  }
+  const spins=$('wordSpin');
+  spins.hidden=!(S.stormSpins>0);
+  spins.textContent=S.stormSpins===1?'Spin the reward':'Spin the reward · '+S.stormSpins+' left';
+  $('wordPractice').textContent=practice?'New word':'Practice';
+  $('wordDaily').hidden=!practice;
+}
+function paintStormSettings(){
+  const box=$('chalStorm');
+  if(!box)return;
+  const on=S.stormOn!==false;
+  const best=S.stormBest?(S.stormBest+' guess'+(S.stormBest===1?'':'es')):'none yet';
+  box.innerHTML=chRow('Word Storm','Off hides the card and leaves it out of the daily draw. Streak '+(S.stormStreak||0)+' · Best '+best,on,'data-storm-on="1"')
+    +'<button type="button" class="bigbtn" id="resetStorm">Reset today\'s Word Storm</button>';
+}
+$('stormBtn').onclick=()=>openWord('daily');
+$('stormSpinCard').onclick=()=>{
+  if(!(S.stormSpins>0)||spinning)return;
+  openSpin('Word Storm',null,'storm');
+};
+$('wordBack').onclick=()=>{closeWord();paintQuizCard()};
+$('wordPractice').onclick=()=>{
+  const again=stormFace==='practice';
+  stormGen++;
+  stormLock=false;
+  stormAnim=-1;
+  stormHint='';
+  stormFace='practice';
+  if(again||!S.stormPrac||S.stormPrac.status!=='play')newPractice();
+  paintWord();
+};
+$('wordDaily').onclick=()=>{
+  stormGen++;
+  stormLock=false;
+  stormAnim=-1;
+  stormHint='';
+  stormFace='daily';
+  stormEnsure();
+  paintWord();
+};
+$('wordSpin').onclick=()=>{
+  if(!(S.stormSpins>0)||spinning)return;
+  openSpin('Word Storm',null,'storm');
+};
+function onWordDown(ev){
+  if(ev.pointerType==='mouse'&&ev.button!==0)return;
+  const b=ev.target.closest('[data-letter]');
+  if(!b)return;
+  if(ev.cancelable)ev.preventDefault();
+  wordDownAt=Date.now();
+  stormKey(b.dataset.letter);
+}
+if(window.PointerEvent)$('wordKeys').addEventListener('pointerdown',onWordDown);
+else $('wordKeys').addEventListener('touchstart',onWordDown,{passive:false});
+$('wordKeys').addEventListener('click',ev=>{
+  if(Date.now()-wordDownAt<700){ev.preventDefault();return}
+  const b=ev.target.closest('[data-letter]');
+  if(b)stormKey(b.dataset.letter);
+});
+document.addEventListener('keydown',ev=>{
+  if(!$('wordBox')||!$('wordBox').classList.contains('on'))return;
+  if(ev.metaKey||ev.ctrlKey||ev.altKey)return;
+  const k=ev.key;
+  if(k.length===1&&/^[a-zA-Z]$/.test(k)){ev.preventDefault();stormKey(k.toUpperCase())}
+  else if(k==='Backspace'){ev.preventDefault();stormKey('DEL')}
+  else if(k==='Enter'){ev.preventDefault();stormKey('ENTER')}
+});
 $('dayGo').onclick=()=>{
   const t=S.dailyToday;
   if(!t)return;
   if(t.id==='quiz13'||t.id==='quiz15')openQuiz();
   else if(t.id==='focus')openFocus();
+  else if(t.id==='storm')openWord('daily');
 };
 $('dayMark').onclick=()=>{
   syncDaily();
@@ -4036,6 +4551,16 @@ $('viewChallenges').onclick=ev=>{
     S.miniN=0;
     pushLog({t:Date.now(),kind:'mini',ms:0,note:'Mini Speed Run reset'});
     $('logList').innerHTML=S.log.slice().reverse().map(logLine).filter(Boolean).join('')||'<li class="meta">None yet 👍</li>';
+  }else if(t.dataset.stormOn){
+    S.stormOn=S.stormOn===false;
+    if(S.stormOn===false)closeWord();
+  }else if(t.id==='resetStorm'){
+    if(!window.confirm('Reset today’s Word Storm? His guesses clear so he can try the daily word again. XP and the spin already given today stay given.'))return;
+    S.storm=null;
+    if(stormFace==='daily')stormEnsure();
+    pushLog({t:Date.now(),kind:'storm',ms:0,note:'Word Storm reset'});
+    $('logList').innerHTML=S.log.slice().reverse().map(logLine).filter(Boolean).join('')||'<li class="meta">None yet 👍</li>';
+    if($('wordBox').classList.contains('on'))paintWord();
   }else if(t.id==='markPaid'){
     const n=S.vbucks||0;
     if(!n)return;
